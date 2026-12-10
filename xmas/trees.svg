@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="120" viewBox="0 0 180 120">
+  <!-- snowy ground -->
+  <rect x="0" y="104" width="180" height="16" fill="#e3eaf4"/>
+  <!-- big tree -->
+  <rect x="36" y="94" width="8" height="12" fill="#8a5a3b"/>
+  <g fill="#4f9a6b">
+    <path d="M40 30 18 62h44Z"/><path d="M40 46 12 80h56Z"/><path d="M40 62 8 96h64Z"/>
+  </g>
+  <circle cx="32" cy="58" r="3" fill="#e05a4f"/><circle cx="50" cy="74" r="3" fill="#f2c14e"/>
+  <circle cx="28" cy="88" r="3" fill="#f2c14e"/><circle cx="48" cy="90" r="3" fill="#e05a4f"/>
+  <path fill="#f2c14e" d="M40 18 42.2 23.9 48.6 24.2 43.6 28.2 45.3 34.3 40 30.8 34.7 34.3 36.4 28.2 31.4 24.2 37.8 23.9Z"/>
+  <!-- gift -->
+  <rect x="84" y="84" width="24" height="20" rx="2" fill="#e05a4f"/>
+  <rect x="94" y="84" width="4" height="20" fill="#f2c14e"/>
+  <rect x="84" y="91" width="24" height="4" fill="#f2c14e"/>
+  <ellipse cx="92" cy="81" rx="5" ry="3" fill="none" stroke="#f2c14e" stroke-width="2"/>
+  <ellipse cx="100" cy="81" rx="5" ry="3" fill="none" stroke="#f2c14e" stroke-width="2"/>
+  <!-- small tree -->
+  <rect x="136" y="96" width="7" height="10" fill="#8a5a3b"/>
+  <g fill="#3f8a5c">
+    <path d="M140 50 122 76h36Z"/><path d="M140 64 116 98h48Z"/>
+  </g>
+  <circle cx="134" cy="72" r="2.5" fill="#f2c14e"/><circle cx="148" cy="88" r="2.5" fill="#e05a4f"/>
+  <path fill="#f2c14e" d="M140 41 141.6 45.2 146.1 45.4 142.6 48.2 143.8 52.5 140 50 136.2 52.5 137.4 48.2 133.9 45.4 138.4 45.2Z"/>
+</svg>

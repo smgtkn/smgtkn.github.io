@@ -1,0 +1,120 @@
+/* Colors and fonts: change these to restyle the whole site. */
+:root {
+  --bg: #f6f7f9;
+  --fg: #16202b;
+  --muted: #5a6675;
+  --line: #dde2e9;
+  --accent: #2c56c9;
+  --accent-soft: #e4ebfb;
+  --font-display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f141b;
+    --fg: #e4e9f0;
+    --muted: #97a3b3;
+    --line: #273140;
+    --accent: #86a6f6;
+    --accent-soft: #1d2a45;
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 1rem/1.6 var(--font-body); }
+a { color: var(--accent); text-underline-offset: 3px; }
+p { margin: 0; }
+
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+
+/* Top bar */
+.bar {
+  position: sticky; top: 0; z-index: 5;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.25rem; }
+.brand { font: 700 1.05rem var(--font-display); color: var(--fg); text-decoration: none; white-space: nowrap; }
+.bar nav { display: flex; gap: 0.25rem; overflow-x: auto; }
+.bar nav a { padding: 0.35rem 0.6rem; border-radius: 6px; font-size: 0.9rem; color: var(--muted); text-decoration: none; white-space: nowrap; }
+.bar nav a:hover { color: var(--fg); background: var(--accent-soft); }
+.bar nav a.cv { color: var(--fg); border: 1px solid var(--line); }
+
+/* Sections */
+main { display: flex; flex-direction: column; gap: 3.5rem; padding-block: 3rem 4rem; }
+section { display: flex; flex-direction: column; gap: 1rem; scroll-margin-top: 4.5rem; }
+h2 {
+  font: 500 0.78rem var(--font-mono);
+  text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--muted);
+  margin: 0; padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Home */
+.intro { display: grid; grid-template-columns: 150px 1fr; gap: 2rem; align-items: start; }
+.intro > div { display: flex; flex-direction: column; gap: 0.9rem; }
+.photo { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; object-position: 50% 30%; border: 1px solid var(--line); }
+h1 { font: 700 2.4rem/1.05 var(--font-display); letter-spacing: -0.02em; margin: 0; }
+.role { color: var(--muted); }
+.lede { font-size: 1.2rem; line-height: 1.5; }
+
+/* Publications and posts */
+.list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1.4rem; }
+.list:empty { display: none; }
+.title { display: block; font: 500 1.15rem/1.3 var(--font-display); }
+.meta { color: var(--muted); font-size: 0.93rem; margin-top: 0.25rem; }
+.meta b { color: var(--fg); font-weight: 600; }
+.venue { font: 0.8rem var(--font-mono); color: var(--accent); margin-top: 0.2rem; }
+.venue a { font-weight: 500; }
+
+/* Contact */
+.contact { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.4rem; }
+.contact li { display: grid; grid-template-columns: 7.5rem 1fr; }
+.contact span { position: relative; padding-left: 1.6rem; font: 0.75rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); padding-top: 0.2rem; }
+.contact svg { position: absolute; left: 0; top: 0.25rem; width: 1.05rem; height: 1.05rem; color: var(--fg); }
+
+footer { color: var(--muted); font-size: 0.84rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+
+@media (max-width: 600px) {
+  .brand { display: none; }
+  .intro { grid-template-columns: 1fr; gap: 1.25rem; }
+  .photo { width: 120px; height: 120px; }
+}
+
+/* Publication numbers [1], [2], … (added automatically) */
+.pubs { counter-reset: pub; }
+.pubs li { counter-increment: pub; position: relative; padding-left: 2.6rem; }
+.pubs li::before { content: "[" counter(pub) "]"; position: absolute; left: 0; top: 0.2rem; font: 0.9rem var(--font-mono); color: var(--muted); }
+
+/* ===== Christmas side decoration =====
+   To remove after the holidays: delete this whole block and the xmas/ folder. */
+@media (min-width: 1100px) {
+  body::before, body::after {
+    content: "";
+    position: fixed; top: 0; bottom: 0; z-index: -1;
+    width: calc((100vw - 760px) / 2 - 24px);
+    pointer-events: none;
+    background-image: url("xmas/trees.svg"), url("xmas/snow.svg");
+    background-repeat: repeat-x, repeat;
+    background-size: 180px 120px, 220px 260px;
+    background-position: center bottom, 0 0;
+    animation: snowfall 40s linear infinite;
+  }
+  body::before {
+    left: 0;
+    -webkit-mask-image: linear-gradient(to right, #000 50%, transparent);
+    mask-image: linear-gradient(to right, #000 50%, transparent);
+  }
+  body::after {
+    right: 0;
+    transform: scaleX(-1); /* mirror, so the two sides don't look identical */
+    -webkit-mask-image: linear-gradient(to right, #000 50%, transparent);
+    mask-image: linear-gradient(to right, #000 50%, transparent);
+  }
+}
+@keyframes snowfall { to { background-position: center bottom, 0 260px; } }
+@media (prefers-reduced-motion: reduce) { body::before, body::after { animation: none; } }
